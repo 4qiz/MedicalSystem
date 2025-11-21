@@ -100,18 +100,7 @@ export default function App() {
           }}
         >
           <h3 style={{ marginBottom: 10 }}>Add / Update Disease</h3>
-          <input
-            type="number"
-            placeholder="ID (optional)"
-            value={diseaseForm.id ?? ""}
-            onChange={(e) =>
-              setDiseaseForm({
-                ...diseaseForm,
-                id: e.target.value ? Number(e.target.value) : null,
-              })
-            }
-            style={{ padding: 8, borderRadius: 4 }}
-          />
+          <input type="number" value={""} hidden />
           <input
             type="text"
             placeholder="Name"
