@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MedicalAPI/MedicalAPI.csproj" />
+  <Project Path="MedicalSystem.AppHost/MedicalSystem.AppHost.csproj" />
+  <Project Path="MedicalSystem.ServiceDefaults/MedicalSystem.ServiceDefaults.csproj" />
+</Solution>
