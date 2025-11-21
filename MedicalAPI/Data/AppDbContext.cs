@@ -17,9 +17,24 @@ namespace MedicalAPI.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Patient>()
-                .Property(p => p.BirthDate)
-                .HasColumnType("timestamp without time zone");
+            modelBuilder.Entity<Patient>(entity =>
+            {
+                entity.Property(p => p.FullName).IsRequired().HasMaxLength(200);
+                entity.Property(p => p.BirthDate).HasColumnType("timestamp without time zone");
+            });
+
+            modelBuilder.Entity<Doctor>(entity =>
+            {
+                entity.HasIndex(d => d.Specialty).IsUnique();
+                entity.Property(d => d.FullName).IsRequired().HasMaxLength(200);
+                entity.Property(d => d.Specialty).IsRequired().HasMaxLength(100);
+            });
+
+            modelBuilder.Entity<Disease>(entity =>
+            {
+                entity.Property(d => d.Name).IsRequired().HasMaxLength(200);
+                entity.Property(d => d.Description).HasMaxLength(500);
+            });
 
             modelBuilder.Entity<PatientDisease>().HasKey(pd => new { pd.PatientId, pd.DiseaseId });
 

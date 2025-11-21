@@ -58,21 +58,21 @@ export default function App() {
     >
       {/* Left column: Patients + Doctors */}
       <div style={{ flex: 1, minWidth: 300 }}>
-        <h1>Patients</h1>
+        <h1>Пациенты</h1>
         <ul>
           {patients.map((p) => (
             <li key={p.id}>
               {p.fullName} — {new Date(p.birthDate).toLocaleDateString()} —
-              Diseases: {p.diseases?.join(", ")}
+              Болезни: {p.diseases?.join(", ")}
             </li>
           ))}
         </ul>
 
-        <h1>Doctors</h1>
+        <h1>Врачи</h1>
         <ul>
           {doctors.map((d) => (
             <li key={d.id}>
-              {d.fullName} — Specialty: {d.specialty}
+              {d.fullName} — Специальность: {d.specialty}
             </li>
           ))}
         </ul>
@@ -80,7 +80,7 @@ export default function App() {
 
       {/* Right column: Diseases + Form */}
       <div style={{ flex: 1, minWidth: 300 }}>
-        <h1>Diseases</h1>
+        <h1>Болезни</h1>
         <ul>
           {diseases.map((d) => (
             <li key={d.id}>
@@ -89,7 +89,7 @@ export default function App() {
           ))}
         </ul>
 
-        <h2>Upsert Disease</h2>
+        <h2>Добавить диагноз</h2>
         <form
           onSubmit={handleDiseaseSubmit}
           style={{
@@ -99,7 +99,6 @@ export default function App() {
             borderRadius: 8,
           }}
         >
-          <h3 style={{ marginBottom: 10 }}>Add / Update Disease</h3>
           <input type="number" value={""} hidden />
           <input
             type="text"
@@ -135,7 +134,7 @@ export default function App() {
               marginTop: 10,
             }}
           >
-            Save
+            Сохранить
           </button>
         </form>
       </div>

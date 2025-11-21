@@ -1,4 +1,5 @@
 ﻿using MedicalAPI.Data;
+using MedicalAPI.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,13 +13,26 @@ namespace MedicalAPI.Controllers
         private readonly AppDbContext _db = db;
 
         [HttpGet]
-        public async Task<IActionResult> GetAll() => Ok(await _db.Doctors.ToListAsync());
-
-        [HttpGet("by-specialty/{specialty}")]
-        public async Task<IActionResult> BySpecialty(string specialty)
+        public async Task<ActionResult<IEnumerable<Doctor>>> Get([FromQuery] string? specialty)
         {
-            var list = await _db.Doctors.Where(d => d.Specialty == specialty).ToListAsync();
-            return Ok(list);
+            IQueryable<Doctor> query = _db.Doctors;
+
+            if (!string.IsNullOrWhiteSpace(specialty))
+            {
+                string specialtyLower = specialty.ToLower();
+                query = query.Where(d => d.Specialty.ToLower() == specialtyLower);
+            }
+            var doctors = await query.ToListAsync();
+
+            if (!doctors.Any())
+                return NotFound(new
+                {
+                    Message = specialty != null
+                    ? $"No doctors found with specialty '{specialty}'"
+                    : "No doctors found"
+                });
+
+            return Ok(doctors);
         }
     }
 }

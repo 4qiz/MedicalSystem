@@ -12,7 +12,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("medicaldb"));
 });
 
-
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -40,7 +39,6 @@ using (var scope = app.Services.CreateScope())
     {
         context.Database.Migrate();
         SeedData.EnsureSeedData(context);
-
     }
 }
 

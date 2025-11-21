@@ -1,0 +1,137 @@
+{
+  "info": {
+    "_postman_id": "196006ae-16ba-4c94-a2ca-4c0fd1a773af",
+    "name": "MedicalAPI",
+    "description": "Test collection for Patients, Doctors, Diseases API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Patients",
+      "id": "e4142316-4207-4c46-b19f-14cdbca1b3ce",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseURL}}/api/patients",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "patients"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Patient by ID",
+      "id": "fbe34f40-aed1-4bbe-949e-70043a20e09b",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseURL}}/api/patients/1",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "patients",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Doctors",
+      "id": "fa877b03-3bec-465a-ae7f-0a1a2fa154a8",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseURL}}/api/doctors",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Doctors by Specialty",
+      "id": "7c1427c7-5f45-4661-b2ad-a7fbf5d43377",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseURL}}/api/doctors?specialty=Терапевт",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors"
+          ],
+          "query": [
+            {
+              "key": "specialty",
+              "value": "Терапевт"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Diseases",
+      "id": "72ceaf8c-ec34-4460-9c59-256baf53c320",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseURL}}/api/diseases",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "diseases"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upsert Disease",
+      "id": "ba000951-d00c-48f2-b670-8e92ad77934d",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": null,\n  \"name\": \"Hypertension\",\n  \"description\": \"High blood pressure\"\n}"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/diseases/upsert",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "diseases",
+            "upsert"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "cf4e1505-f5c1-4207-a4cd-76894b505cd6",
+      "key": "baseURL",
+      "value": ""
+    }
+  ]
+}

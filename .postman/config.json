@@ -1,0 +1,14 @@
+{
+  "workspace": {
+    "id": "2adbea89-9f63-4c21-89a6-b715236eb7ff"
+  },
+  "entities": {
+    "collections": [
+      "..\\postman\\collections\\MedicalAPI.postman_collection.json"
+    ],
+    "environments": [],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}
